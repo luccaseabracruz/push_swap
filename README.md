@@ -2,9 +2,11 @@
 
 # push_swap
 
-<!-- <p align="center">
-  <img src="assets/push_swap_100.gif" alt="push_swap sorting 100 random numbers, shown in o-reo's push_swap_visualizer" width="720">
-</p> -->
+<p align="center">
+  <img src="assets/push_swap_visualizer.gif" alt="push_swap sorting 100 random numbers, shown in o-reo's push_swap_visualizer" width="720">
+  <br>
+  <sub>GIF source: <a href="https://medium.com/@ayogun/push-swap-c1f5d2d41e97">Push_Swap</a> by @ayogun on Medium.</sub>
+</p>
 
 ## Description
 
