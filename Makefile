@@ -31,8 +31,12 @@ TCH = touch
 CP = cp
 MV = mv
 
+SRC_PATH = src
+BONUS_SRC_PATH = src_bonus
+INCLUDES = -I include -I include_bonus -I .
+
 NAME = push_swap
-MAIN = main.c
+MAIN = $(SRC_PATH)/main.c
 LIB_NAME = $(NAME).a
 
 SRCS =			find_cheapest.c \
@@ -56,7 +60,7 @@ LIBFT_LIB_NAME = libft.a
 
 #BONUS
 BONUS_NAME = checker
-BONUS_MAIN = main_bonus.c
+BONUS_MAIN = $(BONUS_SRC_PATH)/main_bonus.c
 BONUS_MARK = .bonus
 BONUS_SRCS =	checker_bonus.c \
 				error_utils.c \
@@ -79,7 +83,7 @@ BONUS_LIB_NAME = $(BONUS_NAME).a
 all: $(NAME)
 
 $(NAME): $(MAIN) $(LIB_NAME)
-	@$(CC) $(CFLAGS) $(MAIN) $(LIB_NAME) -o $(NAME)
+	@$(CC) $(CFLAGS) $(INCLUDES) $(MAIN) $(LIB_NAME) -o $(NAME)
 	@echo "$(GREEN)[Program Compiled: $(NAME)]"
 
 $(LIB_NAME): $(LIBFT_PATH)/$(LIBFT_LIB_NAME) $(OBJS)
@@ -91,8 +95,11 @@ $(LIBFT_PATH)/$(LIBFT_LIB_NAME):
 	@make -C $(LIBFT_PATH) 
 	@echo "$(BLUE)[Static Library created: $(LIBFT_LIB_NAME)]"
 
-$(BUILD_PATH)/%.o: %.c | $(BUILD_PATH)
-	@$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD_PATH)/%.o: $(SRC_PATH)/%.c | $(BUILD_PATH)
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+$(BUILD_PATH)/%.o: $(BONUS_SRC_PATH)/%.c | $(BUILD_PATH)
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(BUILD_PATH):
 	@$(MKDIR) $(BUILD_PATH)
@@ -119,7 +126,7 @@ $(BONUS_MARK): $(BONUS_NAME)
 	@$(TCH) $(BONUS_MARK)
 
 $(BONUS_NAME): $(BONUS_MAIN) $(BONUS_LIB_NAME)
-	@$(CC) $(CFLAGS) $(BONUS_MAIN) $(BONUS_LIB_NAME) -o $(BONUS_NAME)
+	@$(CC) $(CFLAGS) $(INCLUDES) $(BONUS_MAIN) $(BONUS_LIB_NAME) -o $(BONUS_NAME)
 	@echo "$(GREEN)[Program Compiled: $(BONUS_NAME)]"
 
 $(BONUS_LIB_NAME): $(LIBFT_PATH)/$(LIBFT_LIB_NAME) $(BONUS_OBJS)
