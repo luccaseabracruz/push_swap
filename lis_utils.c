@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lis_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lseabra- <lseabra-@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 19:04:01 by lseabra-          #+#    #+#             */
-/*   Updated: 2025/07/08 12:26:59 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:32:43 by lucca            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ bool	init_lis(t_stack *lis_stk, t_stack *a)
 	t_lisdp	lis;
 
 	ft_memset(&lis, 0, sizeof(t_lisdp));
+	lis.lst_i = -1;
 	lis.dp = ft_calloc((size_t)a->len, sizeof(int));
 	if (!lis.dp)
 		return (0);
