@@ -390,3 +390,11 @@ The full story is in [PROJECT_HISTORY.md](PROJECT_HISTORY.md).
 All the code was written by me, without AI. The documentation (this README and
 `PROJECT_HISTORY.md`) was written by Claude (Anthropic), based on an interview
 with me and on the project's commit history, and reviewed by me.
+
+
+## Need help?
+
+If you're a student working on this project and you're stuck, or you just want
+to talk it through, I'm happy to help you understand the theme. You can find me
+as **lseabra-** on the 42 intra and Slack, on
+[LinkedIn](https://www.linkedin.com/in/luccaseabracruz/), or by email at <lucca1609.ls@gmail.com>.
